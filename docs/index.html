@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06080c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-Gjj0Ymz8oUyiH7rGINj00geO6IqTzJPPH4OohRUydcs='; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-OLNcyqaTiUHL4OVPmsoqCjyFr+x5ars6e3jVJfxUCdU='; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>LiveStage</title>
 <meta name="claude:search" content="Сторінка завантаження LiveStage — програми для Windows, що виводить Біблію, пісні й оголошення на проєктор у церкві. Темна сторінка з синім логотипом, великою кнопкою «Завантажити для Windows» і знімком екрана програми. Лендинг, сторінка завантаження.">
@@ -25,9 +25,9 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 html{height:100%;overflow:hidden}
-body{font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;height:100%;height:100dvh;overflow-x:clip;overflow-y:auto;overscroll-behavior:none;scrollbar-width:none;display:flex;flex-direction:column}
+body{font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;height:100%;height:100dvh;overflow-x:clip;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;display:flex;flex-direction:column}
 body::-webkit-scrollbar{display:none}
-body::before{content:"";position:fixed;z-index:0;left:-30%;right:-30%;top:-180px;height:900px;pointer-events:none;background:radial-gradient(48% 42% at 50% 30%,rgba(55,139,233,.34),transparent 70%),radial-gradient(30% 30% at 22% 18%,rgba(82,168,255,.16),transparent 70%),radial-gradient(28% 30% at 80% 26%,rgba(0,80,191,.28),transparent 70%)}
+body::before{content:"";position:fixed;transition:opacity .12s linear;z-index:0;left:-30%;right:-30%;top:-180px;height:900px;pointer-events:none;opacity:var(--glow,1);background:radial-gradient(48% 42% at 50% 30%,rgba(55,139,233,.34),transparent 70%),radial-gradient(30% 30% at 22% 18%,rgba(82,168,255,.16),transparent 70%),radial-gradient(28% 30% at 80% 26%,rgba(0,80,191,.28),transparent 70%)}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -92,6 +92,12 @@ footer a:hover{color:var(--ink)}
 {
   const ua = navigator.userAgent;
   if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('phone');
+  const b = document.body, root = document.documentElement;
+  let raf = 0;
+  b.addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; const k = Math.min(Math.max(b.scrollTop, 0) / Math.min(420, Math.max(120, b.scrollHeight - b.clientHeight)), 1); root.style.setProperty('--glow', (1 - k * 0.8).toFixed(3)); });
+  }, { passive: true });
   const btn = document.getElementById('copy');
   btn.addEventListener('click', () => {
     const url = location.origin + location.pathname, t = btn.querySelector('span');

@@ -25,6 +25,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 html{height:100%;overflow:hidden}
+body{scroll-behavior:smooth;scroll-padding-top:72px}
 body{font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;height:100%;height:100dvh;overflow-x:clip;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;display:flex;flex-direction:column}
 body::-webkit-scrollbar{display:none}
 body::before{content:"";position:fixed;transition:opacity .12s linear;z-index:0;left:-30%;right:-30%;top:-180px;height:900px;pointer-events:none;opacity:var(--glow,1);background:radial-gradient(48% 42% at 50% 30%,rgba(55,139,233,.34),transparent 70%),radial-gradient(30% 30% at 22% 18%,rgba(82,168,255,.16),transparent 70%),radial-gradient(28% 30% at 80% 26%,rgba(0,80,191,.28),transparent 70%)}
@@ -36,57 +37,116 @@ a{color:inherit}
 <body>
 
 <style>
-.hero{position:relative;isolation:isolate;padding:28px 20px 0;text-align:center;flex:1 0 auto;overflow-x:clip;z-index:1}
-.mark{width:132px;height:132px;margin:48px auto 6px;display:block;filter:drop-shadow(0 18px 40px rgba(55,139,233,.45))}
-h1{margin:0;font-size:clamp(44px,7vw,72px);line-height:1.02;font-weight:750;letter-spacing:-.035em}
-.lead{margin:16px auto 0;max-width:30em;font-size:clamp(17px,2vw,20px);color:var(--muted)}
-.get{display:inline-flex;align-items:center;gap:12px;margin-top:36px;padding:0 30px;height:58px;border-radius:14px;background:var(--blue);color:#fff;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 10px 30px rgba(55,139,233,.35),inset 0 1px 0 rgba(255,255,255,.18);transition:background .15s,transform .15s}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+/* top bar */
+.nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(6,8,12,.55)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em;text-decoration:none}
+.brand img{width:30px;height:30px}
+.nav nav{display:flex;gap:24px;margin-left:auto;font-size:14px;color:var(--muted)}
+.nav nav a{text-decoration:none}
+.nav nav a:hover{color:var(--ink)}
+.nav .sm{height:38px;padding:0 16px;border-radius:10px;font-size:14px;margin:0;box-shadow:none;gap:8px}
+.nav .sm svg{width:16px;height:16px}
+/* first screen */
+.hero{position:relative;z-index:1;text-align:center;padding:72px 0 0}
+.pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:99px;background:rgba(55,139,233,.14);color:#9cc7f6;font-size:13px;font-weight:550}
+.pill i{width:6px;height:6px;border-radius:50%;background:#3ec28f;box-shadow:0 0 10px #3ec28f}
+h1{margin:22px auto 0;max-width:15em;font-size:clamp(38px,6vw,68px);line-height:1.04;font-weight:750;letter-spacing:-.035em}
+h1 span{background:linear-gradient(90deg,#6fb0f5,#378be9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:20px auto 0;max-width:34em;font-size:clamp(16px,1.8vw,19px);color:var(--muted)}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.get{display:inline-flex;align-items:center;gap:12px;padding:0 28px;height:54px;border-radius:14px;background:var(--blue);color:#fff;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 10px 30px rgba(55,139,233,.35),inset 0 1px 0 rgba(255,255,255,.18);transition:background .15s,transform .15s}
 .get:hover{background:#4a98ef;transform:translateY(-1px)}
 .get svg{width:20px;height:20px}
-.meta{margin-top:14px;font-size:14px;color:var(--faint)}
-.warn{margin:22px auto 0;max-width:34em;font-size:14px;line-height:1.5;color:var(--muted)}
-.warn b{color:var(--ink);font-weight:550}
-.mob{display:none;margin:36px auto 0;max-width:22em}
+.ghost{display:inline-flex;align-items:center;padding:0 24px;height:54px;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:background .15s}
+.ghost:hover{background:rgba(255,255,255,.14)}
+.meta{margin-top:16px;font-size:14px;color:var(--faint)}
+.mob{display:none;margin:30px auto 0;max-width:22em}
 .mob p{margin:0;font-size:17px;color:var(--muted)}
 .copy{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:0 26px;height:52px;border:0;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s}
 .copy:hover{background:rgba(255,255,255,.16)}
 .copy svg{width:18px;height:18px}
-html.phone .get,html.phone .warn{display:none}
+html.phone .cta,html.phone .warn,html.phone .nav .sm{display:none}
 html.phone .mob{display:block}
-.shot{position:relative;max-width:1180px;margin:64px auto 0;padding:0 4px}
-.shot::before{content:"";position:absolute;z-index:-1;inset:10% -10% 0;background:radial-gradient(50% 45% at 50% 35%,rgba(55,139,233,.2),transparent 70%);pointer-events:none}
-.shot img{display:block;width:100%;height:auto;border-radius:14px 14px 0 0;-webkit-mask-image:linear-gradient(#000 35%,transparent 96%);mask-image:linear-gradient(#000 35%,transparent 96%)}
+.shot{position:relative;margin:56px auto 0;max-width:1180px}
+.shot::before{content:"";position:absolute;z-index:-1;inset:-6% -8% 20%;background:radial-gradient(50% 50% at 50% 40%,rgba(55,139,233,.22),transparent 70%);pointer-events:none}
+.shot img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 40px 80px -20px rgba(0,0,0,.8);-webkit-mask-image:linear-gradient(#000 60%,transparent 100%);mask-image:linear-gradient(#000 60%,transparent 100%)}
+/* features */
+.feat{position:relative;z-index:1;padding:40px 0 24px}
+.feat h2{margin:0;text-align:center;font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-.025em}
+.feat .sub{margin:12px auto 0;text-align:center;max-width:40em;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.card{padding:26px 24px 24px;border-radius:18px;background:rgba(255,255,255,.04);transition:background .2s}
+.card:hover{background:rgba(255,255,255,.06)}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(55,139,233,.14);color:#7fb6f2}
+.card .ic svg{width:22px;height:22px}
+.card h3{margin:18px 0 6px;font-size:17px;font-weight:650;letter-spacing:-.01em}
+.card p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+/* last call */
+.end{position:relative;z-index:1;text-align:center;padding:72px 0 64px}
+.end h2{margin:0;font-size:clamp(26px,3.2vw,36px);font-weight:700;letter-spacing:-.025em}
+.end .cta{margin-top:26px}
+.warn{margin:12px auto 0;max-width:32em;font-size:14px;line-height:1.5;color:var(--faint)}
+.warn b{color:var(--muted);font-weight:550}
+footer{position:relative;z-index:1;padding:24px 0 calc(32px + env(safe-area-inset-bottom));font-size:13px;color:var(--faint)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media (max-width:860px){.grid{grid-template-columns:1fr 1fr}.nav nav a.hide{display:none}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.hero{padding-top:44px}.nav nav{gap:16px}}
 </style>
-<header class="hero">
-  <img class="mark" src="logo.svg" alt="" width="132" height="132">
-  <h1>LiveStage</h1>
-  <p class="lead">Біблія, пісні й оголошення на проєкторі. Програма для служіння в церкві.</p>
 
-  <a class="get" href="https://github.com/oleksiyevych/livestage-releases/releases/latest/download/LiveStage-Setup.exe">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
-    Завантажити для Windows
-  </a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.svg" alt="" width="30" height="30">LiveStage</a>
+  <nav><a class="hide" href="#features">Можливості</a><a class="hide" href="https://github.com/oleksiyevych/livestage-releases/releases">Історія версій</a></nav>
+  <a class="get sm" href="https://github.com/oleksiyevych/livestage-releases/releases/latest/download/LiveStage-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Завантажити</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <span class="pill"><i></i>Безкоштовно · Windows 10 і 11</span>
+  <h1>Біблія, пісні й оголошення <span>на&nbsp;проєкторі</span></h1>
+  <p class="lead">Сучасна програма для служіння в церкві. Знайома логіка VisioBible, ваші старі пісні, керування з телефону.</p>
+  <div class="cta">
+    <a class="get" href="https://github.com/oleksiyevych/livestage-releases/releases/latest/download/LiveStage-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Завантажити для Windows</a>
+    <a class="ghost" href="#features">Що вміє</a>
+  </div>
   <div class="mob">
     <p>LiveStage працює на комп’ютері з Windows. Відкрийте цю сторінку на ньому.</p>
     <button class="copy" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Скопіювати посилання</span></button>
   </div>
-  <div class="meta">Версія <span id="ver">1.0.0</span> · Windows 10 і 11 · безкоштовно</div>
+  <div class="meta">Версія <span id="ver">1.0.9</span></div>
   <p class="warn">Windows може попередити про невідомого видавця. Це нормально: натисніть <b>«Докладніше»</b>, а потім <b>«Усе одно запустити»</b>.</p>
-
   <div class="shot">
-    <img src="screen.webp" srcset="screen-1200.webp 1200w, screen.webp 2400w" sizes="(max-width:1200px) 100vw, 1180px" width="2400" height="1500" alt="Вікно LiveStage: список пісень, текст пісні, Перегляд і Ефір">
+    <img src="screen.webp" srcset="screen-1200.webp 1200w, screen.webp 2400w" sizes="(max-width:1228px) 100vw, 1180px" width="2400" height="1500" alt="Вікно LiveStage: список пісень, текст пісні, Перегляд і Ефір">
   </div>
-</header>
+</div></section>
 
-<style>
-footer{position:relative;z-index:1;flex-shrink:0;width:100%;max-width:1240px;margin:0 auto;padding:0 20px calc(32px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;font-size:13px;color:var(--faint)}
-footer a{text-decoration:none}
-footer a:hover{color:var(--ink)}
-</style>
-<footer>
+<section class="feat" id="features"><div class="wrap">
+  <h2>Усе для служіння в одному вікні</h2>
+  <p class="sub">Що на екрані зараз і що піде далі — видно одразу. Нічого зайвого.</p>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5v-15z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M12 7v6M9 10h6"/></svg></div><h3>Біблія</h3><p>Переклад Огієнка й інші. Два переклади поруч, місце знаходиться за кілька літер.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><h3>Пісні</h3><p>Пісенники з VisioBible відкриваються одразу. Частини, порядок виконання, пошук за словами.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Тексти й PDF</h3><p>Оголошення зі своїм фоном. Презентацію з PDF показуєте сторінка за сторінкою.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></div><h3>Відео й сайти</h3><p>Музика, відео й будь-який сайт на проєкторі, керування з одного місця.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Керування з телефону</h3><p>Гортайте слайди з телефона через Wi-Fi. Без застосунку, лише QR-код.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><circle cx="3.5" cy="20" r=".5" fill="currentColor"/></svg></div><h3>Трансляція й сцена</h3><p>Субтитри для OBS і окремий екран для музикантів з наступним слайдом.</p></div>
+  </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>Спробуйте на наступному служінні</h2>
+  <div class="cta"><a class="get" href="https://github.com/oleksiyevych/livestage-releases/releases/latest/download/LiveStage-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Завантажити для Windows</a></div>
+  <p class="warn">Windows може попередити про невідомого видавця. Це нормально: натисніть <b>«Докладніше»</b>, а потім <b>«Усе одно запустити»</b>.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
   <span>© 2026 LiveStage</span>
   <a href="https://github.com/oleksiyevych/livestage-releases/releases">Історія версій</a>
-</footer>
+</div></footer>
 
 <script>
 {

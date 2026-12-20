@@ -4,12 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06080c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-mxLD9VYQx/sRtV1rCcNuYpGwbl45yHA86Ab58iet1qI='; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-Gjj0Ymz8oUyiH7rGINj00geO6IqTzJPPH4OohRUydcs='; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>LiveStage</title>
 <meta name="claude:search" content="Сторінка завантаження LiveStage — програми для Windows, що виводить Біблію, пісні й оголошення на проєктор у церкві. Темна сторінка з синім логотипом, великою кнопкою «Завантажити для Windows» і знімком екрана програми. Лендинг, сторінка завантаження.">
 <meta name="description" content="Біблія, пісні й оголошення на проєкторі. Програма для служіння в церкві.">
 <link rel="icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oleksiyevych.github.io/livestage-releases/">
+<meta property="og:title" content="LiveStage">
+<meta property="og:description" content="Біблія, пісні й оголошення на проєкторі. Програма для служіння в церкві.">
+<meta property="og:image" content="https://oleksiyevych.github.io/livestage-releases/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
 @font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-04FF,U+2116}
@@ -36,6 +44,13 @@ h1{margin:0;font-size:clamp(44px,7vw,72px);line-height:1.02;font-weight:750;lett
 .meta{margin-top:14px;font-size:14px;color:var(--faint)}
 .warn{margin:22px auto 0;max-width:34em;font-size:14px;line-height:1.5;color:var(--muted)}
 .warn b{color:var(--ink);font-weight:550}
+.mob{display:none;margin:36px auto 0;max-width:22em}
+.mob p{margin:0;font-size:17px;color:var(--muted)}
+.copy{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:0 26px;height:52px;border:0;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s}
+.copy:hover{background:rgba(255,255,255,.16)}
+.copy svg{width:18px;height:18px}
+html.phone .get,html.phone .warn{display:none}
+html.phone .mob{display:block}
 .shot{position:relative;max-width:1180px;margin:64px auto 0;padding:0 4px}
 .shot::before{content:"";position:absolute;z-index:-1;inset:10% -10% 0;background:radial-gradient(50% 45% at 50% 35%,rgba(55,139,233,.2),transparent 70%);pointer-events:none}
 .shot img{display:block;width:100%;height:auto;border-radius:14px 14px 0 0;-webkit-mask-image:linear-gradient(#000 35%,transparent 96%);mask-image:linear-gradient(#000 35%,transparent 96%)}
@@ -49,6 +64,10 @@ h1{margin:0;font-size:clamp(44px,7vw,72px);line-height:1.02;font-weight:750;lett
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
     Завантажити для Windows
   </a>
+  <div class="mob">
+    <p>LiveStage працює на комп’ютері з Windows. Відкрийте цю сторінку на ньому.</p>
+    <button class="copy" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Скопіювати посилання</span></button>
+  </div>
   <div class="meta">Версія <span id="ver">1.0.0</span> · Windows 10 і 11 · безкоштовно</div>
   <p class="warn">Windows може попередити про невідомого видавця. Це нормально: натисніть <b>«Докладніше»</b>, а потім <b>«Усе одно запустити»</b>.</p>
 
@@ -69,6 +88,15 @@ footer a:hover{color:var(--ink)}
 
 <script>
 {
+  const ua = navigator.userAgent;
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('phone');
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', () => {
+    const url = location.origin + location.pathname, t = btn.querySelector('span');
+    const done = () => { t.textContent = 'Скопійовано'; setTimeout(() => { t.textContent = 'Скопіювати посилання'; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => prompt('Посилання:', url));
+    else prompt('Посилання:', url);
+  });
   fetch('https://api.github.com/repos/oleksiyevych/livestage-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then(r => r.ok ? r.json() : null)
     .then(j => { const v = j && String(j.tag_name || '').replace(/^v/, ''); if (/^\d+\.\d+\.\d+$/.test(v)) document.getElementById('ver').textContent = v; })
